@@ -1,3 +1,6 @@
+import jsPDF from 'jspdf'
+import autoTable from 'jspdf-autotable';
+
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { 
@@ -63,9 +66,41 @@ const Reports = () => {
   const currentReport = reports.find(r => r.id === selectedReport)
 
   const handleExport = (format) => {
-    // Simulate export functionality
-    console.log(`Exporting ${selectedReport} report as ${format}`)
-    // In a real app, you would implement actual export logic here
+    if (!currentReport) return;
+
+    if (format === 'pdf') {
+      const doc = new jsPDF();
+      doc.text(currentReport.title, 14, 10);
+
+      const tableColumn = currentReport.columns.map(col => col.label);
+      const tableRows = currentReport.data.map(row =>
+        currentReport.columns.map(col => row[col.key])
+      );
+
+      autoTable(doc, {
+        head: [tableColumn],
+        body: tableRows,
+        startY: 20,
+      });
+      
+      doc.save(`${currentReport.title}.pdf`);
+    }
+
+    if (format === 'csv') {
+      const csvContent = [
+        currentReport.columns.map(col => col.label).join(','),
+        ...currentReport.data.map(row => currentReport.columns.map(col => row[col.key]).join(','))
+      ].join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${currentReport.title}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
   }
 
   return (
@@ -309,4 +344,4 @@ const Reports = () => {
   )
 }
 
-export default Reports 
+export default Reports

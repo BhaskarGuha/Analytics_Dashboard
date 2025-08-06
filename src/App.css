@@ -1,0 +1,49 @@
+:root {
+  --toast-bg: #ffffff;
+  --toast-color: #1f2937;
+}
+
+.dark {
+  --toast-bg: #1f2937;
+  --toast-color: #f9fafb;
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom focus styles */
+.focus-ring:focus {
+  outline: 2px solid theme('colors.primary.500');
+  outline-offset: 2px;
+}
+
+/* Gradient backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, theme('colors.primary.500'), theme('colors.primary.600'));
+}
+
+.gradient-success {
+  background: linear-gradient(135deg, theme('colors.success.500'), theme('colors.success.600'));
+}
+
+.gradient-warning {
+  background: linear-gradient(135deg, theme('colors.warning.500'), theme('colors.warning.600'));
+}
+
+.gradient-danger {
+  background: linear-gradient(135deg, theme('colors.danger.500'), theme('colors.danger.600'));
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+} 
